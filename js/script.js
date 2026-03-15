@@ -347,7 +347,220 @@ document.addEventListener('DOMContentLoaded', function() {
         themeToggle.innerHTML = '<i class="fas fa-moon"></i>'; // moon to switch to dark
       }
     }
+// ========== CHATBOX FUNCTIONALITY ==========
+const chatboxWidget = document.getElementById('chatboxWidget');
+const chatboxHeader = document.getElementById('chatboxHeader');
+const chatboxMinimizeBtn = document.getElementById('chatboxMinimizeBtn');
+const chatboxToggleBtn = document.getElementById('chatboxToggleBtn');
+const chatboxBody = document.getElementById('chatboxBody');
+const chatboxMessages = document.getElementById('chatboxMessages');
+const chatboxInput = document.getElementById('chatboxInput');
+const chatboxSendBtn = document.getElementById('chatboxSendBtn');
+const quickActionBtns = document.querySelectorAll('.quick-action-btn');
 
+let isMinimized = false;
+let messageCount = 1;
+
+// Bot responses based on site features
+const botResponses = {
+  course: "📚 **Course Information**\n\nWe offer several degree programs:\n• BCS - Computer Science\n• BBA - Business Administration\n• BME - Mechanical Engineering\n• BSH - Safety & Health\n• BAC - Accountancy\n\nClick on 'Degree course chatrooms' in the sidebar to join course-specific chats!",
+  
+  lecturer: "👨‍🏫 **Lecturer Contacts**\n\nHere are your lecturers:\n• Dr. Tanalachimi A/P Ganapathy - tanalachimi@uts.edu.my\n• Mr. Liew Kah Soon - liew@uts.edu.my\n• Mr. Cheng Haw Yih - chenghawyih@uts.edu.my\n\nYou can find them in the 'Contact lecturers' section!",
+  
+  room: "🚪 **Room Booking Status**\n\nCurrent bookings:\n• Room 201: ✅ APPROVED (Today 3-5pm)\n• Lab 4: ❌ REJECTED - Reserved for exams\n• Room 202: ✅ APPROVED (Wed 2-4pm)\n• Lab 5: ❌ REJECTED - Maintenance\n\nGo to 'Room bookings' to request a new booking!",
+  
+  exam: "📅 **Exam Timetable**\n\nUpcoming exams:\n• CS101: 5 May 2025\n• MATH202: 8 May 2025\n• BA201: 12 May 2025\n• ME301: 15 May 2025\n\nFull timetable available in the 'Exam timetable' section!",
+  
+  complaint: "⚠️ **File a Complaint**\n\nYou can submit complaints for:\n• Academic issues (grading, course content)\n• Facilities (broken equipment, WiFi)\n• General feedback\n\nVisit the 'Complaint Form' section in the sidebar to get started!",
+  
+  document: "📄 **Documents Available**\n\n• Course outlines for all programs\n• Assignment sheets and templates\n• Reading lists and materials\n\nCheck the 'Documents' section in the sidebar!",
+  
+  map: "🗺️ **Campus Navigation**\n\n• Interactive campus map available\n• Building directory with room numbers\n• Shuttle times and routes\n\nFind everything in the 'Navigation' section!",
+  
+  info: "👤 **Student Information**\n\nYou can update:\n• Address and contact details\n• Emergency contact information\n• Request program transfer\n\nVisit 'Updating Student Info' in the sidebar!",
+  
+  default: "I can help you with:\n• 📚 Course information\n• 👨‍🏫 Lecturer contacts\n• 🚪 Room bookings\n• 📅 Exam schedules\n• ⚠️ Complaints\n• 📄 Documents\n• 🗺️ Campus navigation\n• 👤 Student info\n\nJust type your question or click a quick action button above!"
+};
+
+// Add message to chat
+function addMessage(text, isUser = false) {
+  const messageDiv = document.createElement('div');
+  messageDiv.className = `chat-message ${isUser ? 'user-message' : 'bot-message'}`;
+  
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  
+  messageDiv.innerHTML = `
+    <div class="message-avatar">
+      <i class="fas ${isUser ? 'fa-user' : 'fa-robot'}"></i>
+    </div>
+    <div class="message-content">
+      <div class="message-sender">${isUser ? 'You' : 'UniHub Bot'}</div>
+      <div class="message-text">${text.replace(/\n/g, '<br>')}</div>
+      <div class="message-time">${time}</div>
+    </div>
+  `;
+  
+  chatboxMessages.appendChild(messageDiv);
+  
+  // Scroll to bottom
+  chatboxMessages.scrollTop = chatboxMessages.scrollHeight;
+  
+  // Update badge if minimized
+  if (isMinimized && !isUser) {
+    messageCount++;
+    document.querySelector('.chatbox-toggle-badge').textContent = messageCount;
+  }
+}
+
+// Show typing indicator
+function showTypingIndicator() {
+  const indicator = document.createElement('div');
+  indicator.className = 'typing-indicator';
+  indicator.id = 'typingIndicator';
+  indicator.innerHTML = '<span></span><span></span><span></span>';
+  chatboxMessages.appendChild(indicator);
+  chatboxMessages.scrollTop = chatboxMessages.scrollHeight;
+}
+
+// Remove typing indicator
+function removeTypingIndicator() {
+  const indicator = document.getElementById('typingIndicator');
+  if (indicator) {
+    indicator.remove();
+  }
+}
+
+// Process user message
+function processMessage(userMessage) {
+  const message = userMessage.toLowerCase();
+  
+  if (message.includes('course') || message.includes('program') || message.includes('degree')) {
+    return botResponses.course;
+  } else if (message.includes('lecturer') || message.includes('teacher') || message.includes('professor') || message.includes('email')) {
+    return botResponses.lecturer;
+  } else if (message.includes('room') || message.includes('book') || message.includes('booking') || message.includes('lab')) {
+    return botResponses.room;
+  } else if (message.includes('exam') || message.includes('test') || message.includes('timetable') || message.includes('schedule')) {
+    return botResponses.exam;
+  } else if (message.includes('complaint') || message.includes('issue') || message.includes('problem') || message.includes('feedback')) {
+    return botResponses.complaint;
+  } else if (message.includes('document') || message.includes('outline') || message.includes('syllabus') || message.includes('assignment')) {
+    return botResponses.document;
+  } else if (message.includes('map') || message.includes('campus') || message.includes('building') || message.includes('shuttle') || message.includes('navigation')) {
+    return botResponses.map;
+  } else if (message.includes('info') || message.includes('student') || message.includes('address') || message.includes('emergency') || message.includes('transfer')) {
+    return botResponses.info;
+  } else if (message.includes('hi') || message.includes('hello') || message.includes('hey')) {
+    return "Hello! 👋 How can I help you with the university portal today?";
+  } else if (message.includes('thank')) {
+    return "You're welcome! 😊 Let me know if you need anything else!";
+  } else {
+    return botResponses.default;
+  }
+}
+
+// Send message
+function sendMessage() {
+  const message = chatboxInput.value.trim();
+  if (!message) return;
+  
+  // Add user message
+  addMessage(message, true);
+  chatboxInput.value = '';
+  chatboxSendBtn.disabled = true;
+  
+  // Show typing indicator
+  showTypingIndicator();
+  
+  // Simulate bot response after delay
+  setTimeout(() => {
+    removeTypingIndicator();
+    const response = processMessage(message);
+    addMessage(response);
+    chatboxSendBtn.disabled = false;
+  }, 1500);
+}
+
+// Quick action buttons
+quickActionBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const query = btn.dataset.query;
+    let response = '';
+    
+    switch(query) {
+      case 'course':
+        response = botResponses.course;
+        break;
+      case 'lecturer':
+        response = botResponses.lecturer;
+        break;
+      case 'room':
+        response = botResponses.room;
+        break;
+      case 'exam':
+        response = botResponses.exam;
+        break;
+      case 'complaint':
+        response = botResponses.complaint;
+        break;
+      default:
+        response = botResponses.default;
+    }
+    
+    addMessage(response);
+  });
+});
+
+// Toggle minimize
+function minimizeChatbox() {
+  isMinimized = true;
+  chatboxWidget.classList.add('minimized');
+  chatboxToggleBtn.style.display = 'flex';
+  messageCount = 0;
+  document.querySelector('.chatbox-toggle-badge').textContent = '0';
+}
+
+function maximizeChatbox() {
+  isMinimized = false;
+  chatboxWidget.classList.remove('minimized');
+  chatboxToggleBtn.style.display = 'none';
+}
+
+chatboxMinimizeBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  minimizeChatbox();
+});
+
+chatboxHeader.addEventListener('click', (e) => {
+  if (e.target === chatboxMinimizeBtn || e.target.closest('.chatbox-minimize-btn')) return;
+  
+  if (isMinimized) {
+    maximizeChatbox();
+  }
+});
+
+chatboxToggleBtn.addEventListener('click', () => {
+  maximizeChatbox();
+});
+
+// Send message on button click
+chatboxSendBtn.addEventListener('click', sendMessage);
+
+// Send message on Enter key
+chatboxInput.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+// Enable/disable send button based on input
+chatboxInput.addEventListener('input', () => {
+  chatboxSendBtn.disabled = !chatboxInput.value.trim();
+});
+
+// Initialize
+chatboxSendBtn.disabled = true;
     // initial icon
     updateThemeIcon();
 
