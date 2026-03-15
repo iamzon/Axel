@@ -1,24 +1,154 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Page Title</title>
-          <link rel="stylesheet" href="css/style.css">
-    </head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTS - AXEL</title>
+  <!-- Favicon -->
+<link rel="icon" type="image/png" href="images/smol-logo/4.png">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dark">   <!-- default dark mode -->
+<div class="app-container">
     
-    <body>
+  <!-- LEFT SIDEBAR with categories and LOGO -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <!-- Logo container: both images, replace src paths with your actual PNG files -->
+      <div class="logo-container">
+        <img class="logo-dark" src="images/smol-logo/4.png" alt="Dark mode logo" style="background: transparent;">
+        <img class="logo-light" src="images/smol-logo/1.png" alt="Light mode logo" style="background: transparent;">
+      </div>
+      <div>
+        <h2>UTS-AXEL</h2>
+        <p><i class="fas fa-circle" style="font-size: 0.5rem; color:#35f010;"></i> Online - Under development</p>
+      </div>
+    </div>
 
-    <h1>My first web design </h1>
-    <h1>Hackathon Challenge by UTS Workshop under SCM</h1>
-    <p>
-        <b>My name is.............</b>
-        </p>
-    
-        <p>
-        <b>meow</b>
-        </p>
-    
-    <img src="images/meow.jpeg" alt="cat pic">
+    <div class="category-section">
+      <div class="extra-pages">
+        <p><i class="" style="color:#90a0d6;"></i> MAIN</p>
+        <div class="page-badge pointer" id="nav-course-chat">
+          <i class="fas fa-comments"></i> Degree Course Chatrooms
+        </div>
+        <div class="page-badge pointer" id="nav-lecturer-contacts">
+          <i class="fas fa-envelope"></i> Contact Lecturers & Emails
+        </div>
+        <!-- #main-chat badge removed completely -->
+      </div>
+      <!-- Documents -->
+      <div class="category">
+        <div class="category-title">Documents</div>
+        <ul class="channel-list">
+          <li class="pointer" data-page="doc-outlines"><i class="fas fa-file-pdf"></i> Course Outlines</li>
+          <li class="pointer" data-page="doc-assign"><i class="fas fa-file-word"></i> Assignment Sheets</li>
+        </ul>
+      </div>
 
+      <!-- Navigation -->
+      <div class="category">
+        <div class="category-title">Navigation</div>
+        <ul class="channel-list">
+          <li class="pointer" data-page="nav-map"><i class="fas fa-map"></i> Campus Map</li>
+          <li class="pointer" data-page="nav-build"><i class="fas fa-building"></i> Building Directory</li>
+          <li class="pointer" data-page="nav-shuttle"><i class="fas fa-bus"></i> Shuttle Times</li>
+        </ul>
+      </div>
 
-    </body>
+      <!-- Master Timetable and Bookings -->
+      <div class="category">
+        <div class="category-title">Master Timetable and Bookings</div>
+        <ul class="channel-list">
+          <li class="pointer" data-page="tt-week"><i class="fas fa-calendar-alt"></i> Weekly schedule</li>
+          <li class="pointer" data-page="tt-room"><i class="fas fa-door-open"></i> Room bookings</li>
+          <li class="pointer" data-page="tt-exam"><i class="fas fa-chalkboard-teacher"></i> Master Timetable</li>
+        </ul>
+      </div>
+
+      <!-- Updating Student Info -->
+      <div class="category">
+        <div class="category-title">Updating Student Info</div>
+        <ul class="channel-list">
+          <li class="pointer" data-page=""><i class="fas fa-address-card"></i> Change Address</li>
+          <li class="pointer" data-page=""><i class="fas fa-phone-alt"></i> Emergency Contact</li>
+          <li class="pointer" data-page=""><i class="fas fa-user-graduate"></i> Program & Credit Transfer</li>
+        </ul>
+      </div>
+
+      <!-- Complaint Form -->
+      <div class="category">
+        <div class="category-title">Complaint Form</div>
+        <ul class="channel-list">
+          <li class="pointer" data-page="comp-acad"><i class="fas fa-exclamation-triangle"></i> Academic issue</li>
+          <li class="pointer" data-page="comp-facil"><i class="fas fa-wifi"></i> Facilities</li>
+          <li class="pointer" data-page="comp-other"><i class="fas fa-hand"></i> Other feedback</li>
+        </ul>
+      </div>
+    </div>
+    <div style="padding: 16px 20px 0; font-size:0.85rem; color:var(--text-muted); border-top: 1px solid var(--sidebar-border);">
+      <i class="fas fa-hashtag"></i> interactive demo
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL (all views) -->
+  <div class="chat-panel">
+    <!-- Channel header with theme toggle -->
+    <div class="channel-header">
+      <div class="channel-name-section">
+        <div class="hash-badge"><i class="fas fa-hashtag"></i></div>
+        <div class="channel-title">
+          <h1 id="globalChannelTitle"># 📚 | course-chatrooms</h1>
+          <div class="welcome-tag" id="globalSubtitle">
+            <i class="fas fa-circle"></i> 
+            <span id="headerContext">Browse degree course chats</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="theme-toggle" id="themeToggleBtn">
+          <i class="fas fa-sun"></i>  <!-- will be updated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: Degree course chatrooms (default active) -->
+    <div id="courseChatPage" class="page-content active-page">
+      <div class="content-card">
+        <h2><i class="fas fa-comments"></i> Degree course chatrooms</h2>
+        <p style="color:var(--text-muted);">Communicate with peers from different courses</p>
+        <div class="chatroom-grid">
+          <div class="course-item"><i class="fas fa-laptop-code"></i><div class="course-info"><h4>BCS - Computer Science</h4><p>#cs-chat · 142 online</p></div></div>
+          <div class="course-item"><i class="fas fa-cogs"></i><div class="course-info"><h4>BBA - Business Administration</h4><p>#bba-discuss · 67 online</p></div></div>
+          <div class="course-item"><i class="fas fa-book"></i><div class="course-info"><h4>BME - Mechanical Engineering</h4><p>#mech-chat · 103 online</p></div></div>
+          <div class="course-item"><i class="fas fa-flask"></i><div class="course-info"><h4>BSH - Safety & Health</h4><p>#health-talk · 38 online</p></div></div>
+          <div class="course-item"><i class="fas fa-chart-line"></i><div class="course-info"><h4>BAC - Accountancy</h4><p>#acc-chat · 91 online</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: Contact lecturers -->
+    <div id="lecturerPage" class="page-content">
+      <div class="content-card">
+        <h2><i class="fas fa-envelope-open-text"></i> Contact lecturers & emails</h2>
+        <p style="color:var(--text-muted);">Reach out directly</p>
+        <div class="lecturer-list">
+          <div class="lecturer-row"><span class="lecturer-name">Dr. Tanalachimi A/P Ganapathy</span><span class="lecturer-email"> <a href="mailto:tanalachimi@uts.edu.my">tanalachimi@uts.edu.my</a> </span></div>
+          <div class="lecturer-row"><span class="lecturer-name">Mr. Liew Kah Soon</span><span class="lecturer-email"><a href="mailto:liew@uts.edu.my">liew@uts.edu.my</a></span></div>
+          <div class="lecturer-row"><span class="lecturer-name">Mr. Cheng Haw Yih</span><span class="lecturer-email"><a href="mailto:chenghawyih@uts.edu.my">chenghawyih@uts.edu.my</a></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC CONTAINER for category items -->
+    <div id="dynamicPage" class="page-content"></div>
+
+    <!-- No chat controls because main-chat is removed -->
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+
 </html>
